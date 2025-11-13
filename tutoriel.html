@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tutoriel d’installation du bot de trading</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">⚡ <span>ScalpBot SHIB-EUR</span></div>
+    <nav class="nav">
+      <a href="index.html">Accueil</a>
+      <a href="produit.html">Le bot</a>
+      <a href="tutoriel.html" class="active">Installation</a>
+      <a href="faq.html">FAQ</a>
+      <a href="index.html#partenariat-crypteon">Partenariat</a>
+      <a href="contact.html" class="btn btn-outline">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <section class="section">
+    <div class="container">
+      <h1>Tutoriel d’installation (Windows)</h1>
+      <p>
+        Ce guide explique comment installer le bot de trading SHIB-EUR sur Windows,
+        étape par étape. Adaptez les noms de fichiers/dossiers au zip que vous recevez.
+      </p>
+
+      <h2>1. Pré-requis</h2>
+      <ul class="list">
+        <li>Un PC sous Windows 10 ou 11.</li>
+        <li>Python 3.11 installé (depuis le site officiel python.org).</li>
+        <li>Un compte Coinbase Advanced avec API activée.</li>
+      </ul>
+
+      <h2>2. Téléchargement et décompression du bot</h2>
+      <ol class="list-steps">
+        <li>Téléchargez le fichier <code>ScalpBot-SHIBEUR.zip</code> depuis le lien reçu par e-mail.</li>
+        <li>Créez un dossier, par exemple : <code>C:\\Bots\\ScalpBot-SHIBEUR\\</code>.</li>
+        <li>Faites un clic droit sur le zip &gt; « Extraire tout » dans ce dossier.</li>
+      </ol>
+
+      <h2>3. Création de l’environnement virtuel</h2>
+      <p>Dans le dossier du bot :</p>
+      <pre class="code">
+Clic droit &gt; « Ouvrir dans le Terminal » ou « Ouvrir PowerShell ici ».
+
+python -m venv .venv
+.\.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+      </pre>
+
+      <h2>4. Création de la clé API Coinbase</h2>
+      <ol class="list-steps">
+        <li>Connectez-vous à Coinbase Advanced.</li>
+        <li>Allez dans « API » puis créez une nouvelle clé.</li>
+        <li>Donnez uniquement les permissions nécessaires au trading sur SHIB-EUR.</li>
+        <li>Copiez la clé, le secret et l’ID du profil de trading (si nécessaire).</li>
+      </ol>
+      <p class="disclaimer">
+        Ne partagez jamais votre clé API. Gardez-la privée et stockée uniquement dans votre fichier
+        <code>.env</code> sur votre PC.
+      </p>
+
+      <h2>5. Configuration du fichier .env</h2>
+      <p>Dans le dossier du bot, créez un fichier <code>.env</code> (sans nom avant le point) avec par exemple :</p>
+      <pre class="code">
+COINBASE_API_KEY=VOTRE_CLE_ICI
+COINBASE_API_SECRET=VOTRE_SECRET_ICI
+COINBASE_API_PASSPHRASE=VOTRE_PASSPHRASE_ICI
+
+# Mode simulation ou réel
+LIVE_TRADING=false
+
+# Paramètres de la grille (exemple)
+MIN_SPREAD_BPS=1.8
+MAX_SPREAD_BPS=4.0
+ORDER_NOTIONAL_EUR=50
+
+SELL_ONLY=false
+      </pre>
+      <p>
+        Adaptez ces variables aux paramètres réels utilisés par votre version du bot
+        (nom exact des variables dans <code>config.py</code> ou <code>config.yaml</code> si présent).
+      </p>
+
+      <h2>6. Lancer le bot en mode simulation</h2>
+      <p>Dans le terminal (avec l’environnement activé) :</p>
+      <pre class="code">
+# Exemple de script Python
+python -m core.live
+
+# ou via un script .bat fourni
+scripts\run_live_py311.bat
+      </pre>
+      <ul class="list">
+        <li>Vérifiez que les logs s’affichent correctement.</li>
+        <li>Contrôlez les prix buy/sell simulés et les quantités.</li>
+        <li>Vérifiez qu’aucun ordre réel n’est envoyé (LIVE_TRADING=false).</li>
+      </ul>
+
+      <h2>7. Passer en trading réel (optionnel)</h2>
+      <ol class="list-steps">
+        <li>Assurez-vous d’être à l’aise avec le fonctionnement du bot en simulation.</li>
+        <li>Limitez le capital utilisé (petits montants au début).</li>
+        <li>Dans le fichier <code>.env</code>, passez <code>LIVE_TRADING=true</code>.</li>
+        <li>Relancez le bot via le script dédié (par ex. <code>scripts\run_forever.bat</code>).</li>
+      </ol>
+      <p class="disclaimer">
+        Une fois en réel, chaque ordre peut générer un gain ou une perte. Surveillez régulièrement
+        le bot et gardez toujours la possibilité de l’arrêter.
+      </p>
+
+      <h2>8. Arrêt du bot</h2>
+      <p>
+        Pour arrêter le bot, il suffit en général de fermer la fenêtre de terminal
+        (Ctrl + C). Vérifiez ensuite dans Coinbase qu’il ne reste pas d’ordres
+        ouverts indésirables.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2025 ScalpBot SHIB-EUR – Tutoriel d’installation.</p>
+  </div>
+</footer>
+</body>
+</html>
